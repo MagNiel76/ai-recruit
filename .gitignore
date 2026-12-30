@@ -1,0 +1,38 @@
+# Dependencies
+/node_modules
+/.pnpm-store/
+
+# Local embedded PostgreSQL data
+/.data/
+
+# Next.js build output
+/.next/
+/.next-test/
+/.next-desktop/
+/desktop-runtime/
+/dist-desktop/
+/.desktop-build-tmp/
+/out/
+
+# 注意：/build 是 electron-builder 的图标和 NSIS 安装器资源目录，
+# 不要忽略，否则克隆仓库后无法重建 Windows 安装包。
+
+# Local environment files
+.env*
+!.env.example
+!.env.production.example
+
+# Logs
+*.log
+pnpm-debug.log*
+test-results/
+/backups/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# System and editor files
+.DS_Store
+Thumbs.db
+*.pem

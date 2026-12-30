@@ -1,0 +1,9 @@
+# 当前 Windows 受限环境不适合 pnpm 默认的符号链接安装方式。
+# 仅对 AI Recruit 项目生效：使用扁平依赖目录，并以复制方式写入依赖。
+nodeLinker: hoisted
+packageImportMethod: copy
+allowBuilds:
+  '@embedded-postgres/windows-x64': true
+  electron: true
+  electron-winstaller: true
+  esbuild: true

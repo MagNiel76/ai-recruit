@@ -1,0 +1,23 @@
+[Unit]
+Description=AI Recruit (Next.js production)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=airecruit
+Group=airecruit
+WorkingDirectory=/srv/ai-recruit
+EnvironmentFile=/etc/ai-recruit/ai-recruit.env
+ExecStart=/usr/bin/node /srv/ai-recruit/node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/ai-recruit/.next /srv/ai-recruit/backups
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'"
+    />
+    <title>AI Recruit</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #06162e;
+        color: #fff;
+        font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      }
+      .box {
+        box-sizing: border-box;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 36px 42px;
+        background:
+          radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.28), transparent 45%),
+          radial-gradient(circle at 10% 90%, rgba(37, 99, 235, 0.35), transparent 50%);
+      }
+      .eyebrow {
+        color: #67e8f9;
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        font-weight: 700;
+      }
+      h1 {
+        margin: 12px 0 8px;
+        font-size: 26px;
+        letter-spacing: -0.03em;
+      }
+      p {
+        margin: 0;
+        color: #bfdbfe;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+      .bar {
+        margin-top: 26px;
+        height: 4px;
+        width: 100%;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+      .bar::after {
+        content: "";
+        display: block;
+        width: 38%;
+        height: 100%;
+        background: linear-gradient(90deg, #60a5fa, #22d3ee);
+        border-radius: 999px;
+        animation: slide 1.2s ease-in-out infinite alternate;
+      }
+      @keyframes slide {
+        from { transform: translateX(0); }
+        to { transform: translateX(162%); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <div class="eyebrow">AI RECRUIT DESKTOP</div>
+      <h1>正在启动本地工作区</h1>
+      <p>准备独立数据库与本地服务，请稍候。所有数据仅保存在此 Windows 用户账户中。</p>
+      <div class="bar" aria-hidden="true"></div>
+    </div>
+  </body>
+</html>

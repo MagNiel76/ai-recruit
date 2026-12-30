@@ -1,0 +1,40 @@
+appId: com.airecruit.desktop
+productName: AI Recruit
+copyright: Copyright © 2026 AI Recruit
+# 本地 PostgreSQL 的 native 二进制必须通过真实文件路径启动；Electron 对
+# app.asar 内路径的 child_process.spawn 会报 ENOENT。因此主进程资源不打 ASAR。
+asar: false
+npmRebuild: false
+directories:
+  output: dist-desktop
+  buildResources: build
+files:
+  - desktop/**/*
+  - build/icon.ico
+  - package.json
+extraResources:
+  - from: desktop-runtime
+    to: runtime
+  - from: build/icon.ico
+    to: icon.ico
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: AI-Recruit-Setup.exe
+  requestedExecutionLevel: asInvoker
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: AI Recruit
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  include: build/installer.nsh
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
